@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordQuest — Guess the Word!</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Playful, beginner-friendly Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <h1 class="logo">WordQuest <span class="logo-icon">🔤</span></h1>
+    <p class="tagline">Can you guess the hidden word?</p>
+  </header>
+
+  <!-- ===== MAIN GAME CARD ===== -->
+  <main class="game-card">
+
+    <!-- Category hint -->
+    <div class="category-badge">
+      <span id="category-label">Category: —</span>
+    </div>
+
+    <!-- Word display: blank tiles -->
+    <section class="word-display" id="word-display" aria-label="Word tiles"></section>
+
+    <!-- Status bar: attempts + guessed letters -->
+    <section class="status-bar">
+      <div class="attempts-wrap">
+        <!-- Heart icons representing remaining lives -->
+        <div class="hearts" id="hearts" aria-label="Remaining attempts"></div>
+        <p class="attempts-text">
+          <span id="attempts-left">6</span> attempts left
+        </p>
+      </div>
+      <div class="guessed-wrap">
+        <p class="guessed-label">Guessed:</p>
+        <p class="guessed-letters" id="guessed-letters">—</p>
+      </div>
+    </section>
+
+    <!-- Alphabet keyboard -->
+    <section class="keyboard" id="keyboard" aria-label="Letter buttons"></section>
+
+    <!-- Win / Lose overlay message -->
+    <div class="result-overlay hidden" id="result-overlay">
+      <div class="result-box">
+        <p class="result-emoji" id="result-emoji"></p>
+        <p class="result-title" id="result-title"></p>
+        <p class="result-sub" id="result-sub"></p>
+        <button class="btn-restart" id="restart-btn" onclick="restartGame()">
+          Play Again 🎮
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Standalone restart button (visible during play) -->
+  <button class="btn-restart-inline" onclick="restartGame()">Restart Game 🔄</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

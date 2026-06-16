@@ -1,0 +1,448 @@
+/* =============================================
+   WordQuest — style.css
+   Palette:
+     --bg        : #1a1a2e  (deep indigo night)
+     --card      : #f0eeff  (soft lavender-white)
+     --accent    : #6c63ff  (periwinkle purple)
+     --coral     : #ff6b6b  (wrong-guess coral)
+     --mint      : #4ecdc4  (correct-guess mint)
+     --text-dark : #2d2d44  (main body text)
+     --text-mid  : #6b6b8a  (secondary text)
+   Fonts:
+     Display : Fredoka One  (playful, rounded)
+     Body    : Nunito       (friendly, readable)
+============================================= */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #1a1a2e;
+  --card:      #f0eeff;
+  --card-edge: #d8d0ff;
+  --accent:    #6c63ff;
+  --accent-dk: #4b44cc;
+  --coral:     #ff6b6b;
+  --coral-lt:  #ffe0e0;
+  --mint:      #4ecdc4;
+  --mint-lt:   #d6f5f3;
+  --text-dark: #2d2d44;
+  --text-mid:  #6b6b8a;
+  --shadow:    0 8px 32px rgba(108,99,255,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  /* Subtle star-dot pattern for atmosphere */
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(108,99,255,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(78,205,196,0.10) 0%, transparent 50%);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 3rem;
+  gap: 1.25rem;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  text-align: center;
+  color: #fff;
+}
+
+.logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(108,99,255,0.6);
+}
+
+.logo-icon {
+  display: inline-block;
+  animation: wobble 2.5s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+
+.tagline {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  margin-top: 0.3rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- GAME CARD ---------- */
+.game-card {
+  position: relative;           /* needed for overlay */
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2rem 1.75rem 2.5rem;
+  width: 100%;
+  max-width: 620px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  overflow: hidden;             /* keeps overlay clipped */
+}
+
+/* ---------- CATEGORY BADGE ---------- */
+.category-badge {
+  background: rgba(108,99,255,0.12);
+  border: 1.5px solid rgba(108,99,255,0.25);
+  border-radius: 999px;
+  padding: 0.3rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- WORD DISPLAY (tiles) ---------- */
+.word-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 70px;
+  padding: 0.25rem 0;
+}
+
+/* Each letter slot */
+.tile {
+  width: 52px;
+  height: 62px;
+  border-radius: 10px;
+  background: #fff;
+  border: 2.5px solid var(--card-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  /* The flip animation origin */
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  user-select: none;
+}
+
+/* Tile just revealed: bounce-flip in */
+.tile.revealed {
+  animation: flip-in 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  background: var(--mint-lt);
+  border-color: var(--mint);
+  color: #1a7a75;
+}
+
+@keyframes flip-in {
+  0%   { transform: rotateY(90deg) scale(0.8); opacity: 0; }
+  60%  { transform: rotateY(-10deg) scale(1.05); }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+/* Blank underline while hidden */
+.tile.hidden-tile {
+  background: #fff;
+  border-color: var(--card-edge);
+}
+
+/* Space between words (if multi-word, show wider gap) */
+.tile.spacer {
+  background: transparent;
+  border: none;
+  width: 20px;
+}
+
+/* ---------- STATUS BAR ---------- */
+.status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1.5px solid var(--card-edge);
+  border-bottom: 1.5px solid var(--card-edge);
+  padding: 0.85rem 0;
+}
+
+/* Hearts row */
+.attempts-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.hearts {
+  display: flex;
+  gap: 0.2rem;
+  font-size: 1.35rem;
+  min-height: 1.5rem;
+}
+
+.heart {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.heart.lost {
+  filter: grayscale(1) opacity(0.3);
+  transform: scale(0.8);
+}
+
+/* Wrong-guess shake on the hearts row */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.hearts.shake {
+  animation: shake 0.4s ease;
+}
+
+.attempts-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.attempts-text span {
+  color: var(--coral);
+  font-size: 1rem;
+}
+
+/* Guessed letters */
+.guessed-wrap {
+  text-align: right;
+}
+
+.guessed-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-mid);
+}
+
+.guessed-letters {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: var(--text-dark);
+  word-break: break-all;
+  max-width: 200px;
+}
+
+/* ---------- KEYBOARD ---------- */
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+/* Each letter button */
+.key {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+  box-shadow: 0 3px 0 var(--accent-dk);
+}
+
+.key:hover:not(:disabled) {
+  background: var(--accent-dk);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #3730a3;
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-dk);
+}
+
+/* Correct guess → mint green */
+.key.correct {
+  background: var(--mint);
+  box-shadow: 0 3px 0 #2da89f;
+  cursor: default;
+}
+
+/* Wrong guess → coral red */
+.key.wrong {
+  background: var(--coral);
+  box-shadow: 0 3px 0 #cc4444;
+  cursor: default;
+}
+
+/* Disabled state after guessing */
+.key:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+/* ---------- RESULT OVERLAY ---------- */
+.result-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(240,238,255,0.93);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  z-index: 10;
+  animation: fade-in 0.35s ease;
+}
+
+.result-overlay.hidden {
+  display: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.result-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+
+.result-emoji {
+  font-size: 4rem;
+  animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.result-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--text-dark);
+}
+
+.result-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-restart {
+  margin-top: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-dk);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.btn-restart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--accent-dk);
+}
+
+.btn-restart:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--accent-dk);
+}
+
+/* Inline restart button below card */
+.btn-restart-inline {
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-restart-inline:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .game-card {
+    padding: 1.5rem 1rem 2rem;
+    border-radius: 18px;
+    gap: 1.2rem;
+  }
+
+  .tile {
+    width: 42px;
+    height: 52px;
+    font-size: 1.35rem;
+    border-radius: 8px;
+  }
+
+  .key {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+
+  .result-title { font-size: 1.6rem; }
+}
+
+@media (max-width: 340px) {
+  .key { width: 30px; height: 30px; font-size: 0.78rem; }
+  .tile { width: 36px; height: 44px; font-size: 1.1rem; }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
